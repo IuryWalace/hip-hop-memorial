@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin — Rest in Power</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-16 -56 32 60%27%3E%3Cpath d=%27M0,-52 C15,-30 13,-9 0,-4 C-13,-9 -15,-30 0,-52 Z%27 fill=%27%23e0a84a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="admin-head">
+  <div class="wrap">
+    <h1>Memorial admin</h1>
+    <div class="seg">
+      <a class="btn" href="index.html">View the memorial</a>
+      <button id="signout" type="button" hidden>Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <p class="status" id="loading">Loading…</p>
+
+    <!-- Firebase not configured yet -->
+    <section class="box narrow" id="s-setup" hidden>
+      <h2>Not set up yet</h2>
+      <p>This site isn't connected to its database yet. Follow <strong>SETUP.md</strong>, step 2: paste your Firebase config into <code>js/firebase-config.js</code>.</p>
+    </section>
+
+    <!-- Signed out -->
+    <section class="box narrow" id="s-signin" hidden>
+      <h2>Sign in</h2>
+      <div class="stack-form">
+        <button class="primary" id="google" type="button">Continue with Google</button>
+        <p class="hint" style="text-align:center;margin:0">or with email</p>
+        <form id="email-form" class="stack-form">
+          <label>Email <input id="email" type="email" autocomplete="email" required></label>
+          <label>Password <input id="password" type="password" autocomplete="current-password" minlength="6" required></label>
+          <div class="seg" style="flex-wrap:wrap">
+            <button class="primary" type="submit" id="email-in">Sign in</button>
+            <button type="button" id="email-up">Create account</button>
+            <button type="button" id="email-reset">Forgot password</button>
+          </div>
+        </form>
+        <p class="hint" id="signin-msg" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- Signed in, no username yet -->
+    <section class="box narrow" id="s-username" hidden>
+      <h2>Pick a username</h2>
+      <p>The owner uses this name to make you an admin. It can't be changed later.</p>
+      <form id="username-form" class="stack-form">
+        <label>Username <small>3–20 characters: lowercase letters, numbers and _</small>
+          <input id="username" autocomplete="off" required maxlength="20"></label>
+        <button class="primary" type="submit">Save username</button>
+        <p class="hint" id="username-msg" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Signed in, not an admin -->
+    <section class="box narrow" id="s-waiting" hidden>
+      <h2>Almost there</h2>
+      <p>You're signed in as <strong id="me-name"></strong>. Ask the owner to make you an admin, then reload this page.</p>
+      <div id="owner-help" hidden>
+        <p class="notice">Setting up the site? This is your user id. Paste it as <code>OWNER_UID</code> in <code>js/firebase-config.js</code> and in the Firestore rules (SETUP.md, step 6):</p>
+        <p><code id="my-uid"></code> <button type="button" id="copy-uid">Copy</button></p>
+      </div>
+    </section>
+
+    <!-- Admin dashboard -->
+    <div id="s-dash" hidden>
+      <section class="box">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+          <h2>Names on the wall <span class="hint" id="rcount"></span></h2>
+          <button class="primary" id="add" type="button">+ Add a rapper</button>
+        </div>
+        <input id="filter" type="search" placeholder="Find a name" aria-label="Find a name in the list" style="margin:12px 0">
+        <p class="hint" id="list-msg" role="alert"></p>
+        <ul class="list" id="rlist"></ul>
+        <p class="hint" id="rempty" hidden>No rappers yet. Press “Add a rapper” to put the first name on the wall.</p>
+      </section>
+
+      <section class="box" id="s-form" hidden>
+        <h2 id="form-title">Add a rapper</h2>
+        <form id="rform" class="stack-form" novalidate>
+          <div class="grid2">
+            <label>Stage name * <input name="stageName" required maxlength="80"></label>
+            <label>Real name <input name="realName" maxlength="120"></label>
+          </div>
+
+          <div class="grid2">
+            <label>Birth date <small>Optional. Fills in the age for you.</small><input name="birthDate" type="date"></label>
+            <div class="stack-form" style="gap:6px">
+              <label id="death-date-wrap">Death date * <input name="deathDate" type="date"></label>
+              <label id="death-year-wrap" hidden>Year of death * <input name="deathYear" type="number" inputmode="numeric" min="1970" max="2100"></label>
+              <label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="year-only" style="width:20px;min-height:20px"> I only know the year</label>
+            </div>
+            <label>Age at death <small>Only needed if there's no birth date.</small><input name="age" type="number" min="0" max="120" inputmode="numeric"></label>
+          </div>
+
+          <label>Picture <small>Only upload pictures you have the right to use. It's shrunk automatically.</small>
+            <input name="photo" type="file" accept="image/*"></label>
+          <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <img class="preview" id="preview" alt="Picture preview" hidden>
+            <button type="button" id="remove-photo" hidden>Remove picture</button>
+          </div>
+
+          <div class="grid2">
+            <label>Where they're from, or made their name <input name="from" placeholder="Queens, New York" maxlength="120"></label>
+            <label>Region <select name="region"><option value="">—</option></select></label>
+          </div>
+
+          <label>Cause of death <small>One plain line.</small><input name="causeOfDeath" maxlength="160"></label>
+
+          <fieldset class="box" style="margin:0;padding:16px">
+            <legend>Affiliations <span class="hint">crews, groups, labels</span></legend>
+            <div class="rows" id="aff-rows"></div>
+            <button type="button" id="aff-add" style="margin-top:8px">+ Add affiliation</button>
+          </fieldset>
+
+          <fieldset class="box" style="margin:0;padding:16px">
+            <legend>Notable releases</legend>
+            <div class="rows" id="rel-rows"></div>
+            <button type="button" id="rel-add" style="margin-top:8px">+ Add release</button>
+          </fieldset>
+
+          <fieldset class="box" style="margin:0;padding:16px">
+            <legend>Songs on YouTube</legend>
+            <p class="hint" style="margin-top:0">Paste the normal YouTube link (from the Share button). It plays on the rapper's page.</p>
+            <div class="rows" id="song-rows"></div>
+            <button type="button" id="song-add" style="margin-top:8px">+ Add song</button>
+          </fieldset>
+
+          <label>Short bio <small>Optional.</small><textarea name="bio" maxlength="3000"></textarea></label>
+
+          <ul class="errors" id="form-errors" role="alert"></ul>
+          <div class="seg" style="flex-wrap:wrap">
+            <button class="primary" type="submit" id="save">Save</button>
+            <button type="button" id="cancel">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="box" id="s-admins" hidden>
+        <h2>Admins</h2>
+        <p>Admins can add, edit and delete rappers. Only you can add or remove admins. The person needs to sign in on this page once first, to pick their username.</p>
+        <form id="admin-form" class="row one">
+          <input id="admin-name" placeholder="Their username" aria-label="Username to make admin" autocomplete="off">
+          <button class="primary" type="submit">Make admin</button>
+        </form>
+        <p class="hint" id="admin-msg" role="alert"></p>
+        <ul class="list" id="alist"></ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<dialog id="confirm" style="max-width:420px">
+  <div class="box" style="margin:0;border:0">
+    <h2 id="confirm-title">Delete?</h2>
+    <p id="confirm-text"></p>
+    <div class="seg"><button class="danger" id="confirm-yes" type="button">Delete</button><button id="confirm-no" type="button">Keep</button></div>
+  </div>
+</dialog>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

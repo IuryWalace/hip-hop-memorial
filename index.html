@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rest in Power — a memorial to the rappers we lost</title>
+<meta name="description" content="A memorial wall for rappers who have passed: their real names, where they came from, their crews, their essential releases and their songs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-16 -56 32 60%27%3E%3Cpath d=%27M0,-52 C15,-30 13,-9 0,-4 C-13,-9 -15,-30 0,-52 Z%27 fill=%27%23e0a84a%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 id="site-name">Rest in Power</h1>
+    <p>A memorial to the rappers we lost: who they were, where they came from, and the music they left behind.</p>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+  <svg class="candles" viewBox="0 0 1100 300" aria-hidden="true">
+    <defs>
+      <linearGradient id="wax" x1="0" x2="1">
+        <stop offset="0" stop-color="#7d6a52"/><stop offset=".45" stop-color="#e9dcc2"/><stop offset="1" stop-color="#8f7b60"/>
+      </linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="fl" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#fff6d8"/><stop offset=".5" stop-color="#ffcf7a"/><stop offset="1" stop-color="#e0702a"/></radialGradient>
+      <g id="f">
+        <circle cx="0" cy="-22" r="46" fill="url(#glow)"/>
+        <path class="flame" d="M0,-52 C15,-30 13,-9 0,-4 C-13,-9 -15,-30 0,-52 Z" fill="url(#fl)"/>
+        <line x1="0" y1="-6" x2="0" y2="2" stroke="#2a2017" stroke-width="2"/>
+      </g>
+    </defs>
+    <rect x="98" y="205" width="44" height="95" rx="5" fill="url(#wax)"/><use href="#f" x="120" y="205"/>
+    <rect x="208" y="160" width="44" height="140" rx="5" fill="url(#wax)"/><use href="#f" x="230" y="160"/>
+    <rect x="308" y="190" width="44" height="110" rx="5" fill="url(#wax)"/><use href="#f" x="330" y="190"/>
+    <rect x="416" y="128" width="48" height="172" rx="5" fill="url(#wax)"/><use href="#f" x="440" y="128"/>
+    <rect x="522" y="90" width="56" height="210" rx="6" fill="url(#wax)"/><use href="#f" x="550" y="90"/>
+    <rect x="636" y="128" width="48" height="172" rx="5" fill="url(#wax)"/><use href="#f" x="660" y="128"/>
+    <rect x="748" y="190" width="44" height="110" rx="5" fill="url(#wax)"/><use href="#f" x="770" y="190"/>
+    <rect x="848" y="160" width="44" height="140" rx="5" fill="url(#wax)"/><use href="#f" x="870" y="160"/>
+    <rect x="958" y="205" width="44" height="95" rx="5" fill="url(#wax)"/><use href="#f" x="980" y="205"/>
+  </svg>
+</header>
+
+<nav class="controls" aria-label="Find a name">
+  <div class="wrap">
+    <input id="q" type="search" placeholder="Search a name" aria-label="Search by stage name or real name" autocomplete="off">
+    <select id="decade" aria-label="Decade"><option value="">All decades</option></select>
+    <select id="region" aria-label="Region"><option value="">All regions</option></select>
+    <div class="seg" role="group" aria-label="View">
+      <button id="view-wall" type="button" aria-pressed="true">Wall</button>
+      <button id="view-timeline" type="button" aria-pressed="false">Timeline</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <p class="status" id="status">Lighting the candles…</p>
+    <div class="wall" id="wall"></div>
+    <div class="timeline" id="timeline" hidden></div>
+  </div>
+</main>
+
+<dialog id="panel" class="panel" aria-labelledby="panel-name">
+  <div class="close-bar"><button id="panel-close" type="button">✕ Close</button></div>
+  <div id="panel-body"></div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <span>Gone, never forgotten.</span>
+    <a href="admin.html">Admin</a>
+  </div>
+</footer>
+
+<script type="module" src="js/public.js"></script>
+</body>
+</html>
