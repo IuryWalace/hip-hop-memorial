@@ -1,6 +1,6 @@
 // Paste your Firebase web app config here (Firebase console → Project settings → Your apps).
 // See SETUP.md, step 2. These values are not secret: the security rules protect the data.
-const firebaseConfig = {
+export const firebaseConfig = {
 
   apiKey: "AIzaSyC3B94jzmfJzqAMBJUj8X-mW2-DS0CDKaM",
 
