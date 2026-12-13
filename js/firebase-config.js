@@ -20,7 +20,7 @@ export const firebaseConfig = {
 
 // Your own user id, shown on the admin page after you sign in. See SETUP.md, step 6.
 // Paste the same id into firestore.rules.
-export const OWNER_UID = "PASTE_OWNER_UID";
+export const OWNER_UID = "MZpDrEu5sBQX4NSBzUSOfVo5gWI2";
 
 // The name shown at the top of the site.
 export const SITE_NAME = "Rest in Power";
